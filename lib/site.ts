@@ -12,7 +12,10 @@ export const site = {
   contadora: "Cra. [Nombre y Apellido]",
   matricula: "Mat. [N.º] — CPCE [Provincia]",
   email: "contacto@estudiocontablemugica.com.ar",
-  direccion: "", // ej: "San Martín 123, Ciudad" — vacío = no se muestra
+  direccion: "", // ej: "San Martín 123, Ciudad, Santa Fe" — vacío = no se muestra
+  // Opcional: link de la ficha de Google Maps del estudio (Compartir → Copiar vínculo).
+  // Si está vacío, "Cómo llegar" usa la dirección de arriba.
+  maps: "",
   horario: "Lunes a viernes de 8 a 16 h",
 
   whatsapp: {
@@ -24,6 +27,13 @@ export const site = {
 
 export const whatsappUrl = (msg: string = site.whatsapp.message) =>
   `https://wa.me/${site.whatsapp.number}?text=${encodeURIComponent(msg)}`;
+
+// Link de "Cómo llegar": abre Google Maps (app en el celu) con la ruta hasta el estudio
+export const mapsUrl = site.maps
+  ? site.maps
+  : site.direccion
+    ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(site.direccion)}`
+    : "";
 
 export const servicios = [
   {

@@ -1,5 +1,5 @@
-import { site, servicios, pasos, whatsappUrl } from "@/lib/site";
-import { ArrowIcon, WhatsAppIcon } from "@/components/icons";
+import { site, servicios, pasos, whatsappUrl, mapsUrl } from "@/lib/site";
+import { ArrowIcon, WhatsAppIcon, MapPinIcon } from "@/components/icons";
 
 export default function Home() {
   return (
@@ -23,7 +23,7 @@ export default function Home() {
             href={whatsappUrl()}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 font-medium text-white transition-colors hover:bg-brand-dark"
+            className="group inline-flex items-center gap-2 rounded-full bg-inverse px-6 py-3.5 font-medium text-on-inverse transition-colors hover:bg-brand-dark hover:text-white"
           >
             Hacé tu consulta
             <ArrowIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -43,7 +43,7 @@ export default function Home() {
           <SectionTitle kicker="Servicios" title="Lo que hacemos por vos" />
           <div className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
             {servicios.map((s, i) => (
-              <article key={s.titulo} className="bg-paper p-8 transition-colors hover:bg-white">
+              <article key={s.titulo} className="bg-paper p-8 transition-colors hover:bg-surface">
                 <span className="font-serif text-lg text-brand">
                   {String(i + 1).padStart(2, "0")}
                 </span>
@@ -56,7 +56,7 @@ export default function Home() {
       </section>
 
       {/* CÓMO TRABAJAMOS */}
-      <section id="como-trabajamos" className="bg-ink text-white">
+      <section id="como-trabajamos" className="bg-band text-white">
         <div className="mx-auto max-w-6xl px-6 py-24">
           <SectionTitle kicker="Cómo trabajamos" title="Simple, de principio a fin" dark />
           <ol className="mt-14 grid gap-10 sm:grid-cols-3">
@@ -124,6 +124,20 @@ export default function Home() {
               </ContactRow>
               <ContactRow label="Horario">{site.horario}</ContactRow>
               {site.direccion && <ContactRow label="Dirección">{site.direccion}</ContactRow>}
+              {mapsUrl && (
+                <div className="pt-6">
+                  <a
+                    href={mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 font-medium transition-colors hover:border-ink"
+                  >
+                    <MapPinIcon className="h-4 w-4 text-brand" />
+                    Cómo llegar
+                    <ArrowIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                  </a>
+                </div>
+              )}
             </dl>
           </div>
         </div>

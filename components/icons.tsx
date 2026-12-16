@@ -11,3 +11,10 @@ export const ArrowIcon = ({ className }: P) => (
     <path d="M4 10h12M11 5l5 5-5 5" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
+
+export const MapPinIcon = ({ className }: P) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className={className} aria-hidden="true">
+    <path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21Z" strokeLinejoin="round" />
+    <circle cx="12" cy="9.5" r="2.5" />
+  </svg>
+);

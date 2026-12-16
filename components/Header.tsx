@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { site, whatsappUrl } from "@/lib/site";
+import ThemeToggle from "./ThemeToggle";
 
 const links = [
   { href: "#servicios", label: "Servicios" },
@@ -37,7 +38,7 @@ export default function Header() {
           <span className="text-[15px] font-semibold tracking-tight">{site.shortName}</span>
         </Link>
 
-        <nav className="hidden items-center gap-8 md:flex">
+        <nav className="hidden items-center gap-7 md:flex">
           {links.map((l) => (
             <a
               key={l.href}
@@ -51,18 +52,22 @@ export default function Header() {
             href={whatsappUrl()}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-full bg-ink px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-brand-dark"
+            className="rounded-full bg-inverse px-4 py-2 text-sm font-medium text-on-inverse transition-colors hover:bg-brand-dark hover:text-white"
           >
             Consultar
           </a>
+          <ThemeToggle className="-ml-3" />
         </nav>
+
+        <div className="flex items-center gap-1 md:hidden">
+          <ThemeToggle />
 
         <button
           type="button"
           aria-label={open ? "Cerrar menú" : "Abrir menú"}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
-          className="-mr-2 p-2 md:hidden"
+          className="-mr-2 p-2"
         >
           <span className="relative block h-3 w-5">
             <span
@@ -77,6 +82,7 @@ export default function Header() {
             />
           </span>
         </button>
+        </div>
       </div>
 
       {open && (
@@ -95,7 +101,7 @@ export default function Header() {
             href={whatsappUrl()}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-6 block rounded-full bg-ink py-3 text-center font-medium text-white"
+            className="mt-6 block rounded-full bg-inverse py-3 text-center font-medium text-on-inverse"
           >
             Consultar por WhatsApp
           </a>
