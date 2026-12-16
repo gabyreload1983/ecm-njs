@@ -8,11 +8,10 @@ export const site = {
   description:
     "Asesoramiento contable, impositivo y laboral para personas, comercios y empresas. Monotributo, IVA, Ganancias, sueldos y sociedades.",
 
-  // TODO: completar con los datos reales
-  contadora: "Cra. [Nombre y Apellido]",
-  matricula: "Mat. [N.º] — CPCE [Provincia]",
+  contadora: "Cra. Pilar Mugica",
+  matricula: "Mat. 19366 — CPCE Santa Fe",
   email: "contacto@estudiocontablemugica.com.ar",
-  direccion: "", // ej: "San Martín 123, Ciudad, Santa Fe" — vacío = no se muestra
+  direccion: "Buenos Aires 258, San Lorenzo, Santa Fe",
   // Opcional: link de la ficha de Google Maps del estudio (Compartir → Copiar vínculo).
   // Si está vacío, "Cómo llegar" usa la dirección de arriba.
   maps: "",
