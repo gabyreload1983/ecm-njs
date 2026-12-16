@@ -1,31 +1,60 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import "./globals.css";
-import { inter } from "./ui/fonts";
-import Nav from "./ui/Nav";
-import Whatsapp from "./ui/Whatsapp";
-import Footer from "./ui/Footer";
+import { site } from "@/lib/site";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import WhatsAppButton from "@/components/WhatsAppButton";
+
+// Fuentes auto-hospedadas (Manrope e Instrument Serif, licencia OFL)
+const manrope = localFont({
+  src: "./fonts/manrope-latin-wght-normal.woff2",
+  variable: "--font-manrope",
+  weight: "200 800",
+  display: "swap",
+});
+
+const instrument = localFont({
+  src: [
+    { path: "./fonts/instrument-serif-latin-400-normal.woff2", style: "normal" },
+    { path: "./fonts/instrument-serif-latin-400-italic.woff2", style: "italic" },
+  ],
+  weight: "400",
+  variable: "--font-instrument",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
-  title: "Estudio Mugica",
-  description: "Estudio Contable Mugica",
+  metadataBase: new URL(site.url),
+  title: {
+    default: `${site.name} | Asesoramiento contable e impositivo`,
+    template: `%s | ${site.shortName}`,
+  },
+  description: site.description,
+  openGraph: {
+    title: site.name,
+    description: site.description,
+    url: site.url,
+    siteName: site.name,
+    locale: "es_AR",
+    type: "website",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#faf9f6",
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body className={`${inter.className} antialiased`}>
-        <div className="grid grid-rows-[auto_1fr_auto] items-center justify-items-center min-h-screen bg-slate-600">
-          <Nav />
-          {children}
-          <Footer />
-          <div className="fixed bottom-10 right-10">
-            <Whatsapp />
-          </div>
-        </div>
+    <html lang="es-AR" className={`${manrope.variable} ${instrument.variable}`}>
+      <body className="font-sans antialiased">
+        <Header />
+        <main>{children}</main>
+        <Footer />
+        <WhatsAppButton />
       </body>
     </html>
   );
