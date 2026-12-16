@@ -1,27 +1,68 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
+/* Modo oscuro por clase (.dark en <html>), manejado por ThemeToggle */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Paleta: los colores son variables que cambian según el tema */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper: #faf9f6;
+  --surface: #ffffff;
+  --ink: #16181d;
+  --muted: #5c6270;
+  --line: #e6e4df;
+  --inverse: #16181d;
+  --on-inverse: #ffffff;
+  --band: #16181d;
+  color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.dark {
+  --paper: #0e1014;
+  --surface: #171a21;
+  --ink: #ecebe7;
+  --muted: #9aa0ad;
+  --line: #262a33;
+  --inverse: #ecebe7;
+  --on-inverse: #0e1014;
+  --band: #15181e;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-inverse: var(--inverse);
+  --color-on-inverse: var(--on-inverse);
+  --color-band: var(--band);
+
+  --color-brand: #5a75dc;
+  --color-brand-dark: #3f58b8;
+
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  transition: background-color 0.2s, color 0.2s;
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+::selection {
+  background: var(--color-brand);
+  color: white;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
