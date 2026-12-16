@@ -10,12 +10,12 @@ export const site = {
 
   contadora: "Cra. Pilar Mugica",
   matricula: "Mat. 19366 — CPCE Santa Fe",
-  email: "contacto@estudiocontablemugica.com.ar",
+  email: "pilarmugica@hotmail.com",
   direccion: "Buenos Aires 258, San Lorenzo, Santa Fe",
   // Opcional: link de la ficha de Google Maps del estudio (Compartir → Copiar vínculo).
   // Si está vacío, "Cómo llegar" usa la dirección de arriba.
   maps: "",
-  horario: "Lunes a viernes de 8 a 16 h",
+  horario: "Lunes a viernes de 9 a 18 h",
 
   whatsapp: {
     number: "543476636658", // formato internacional, sin + ni espacios
